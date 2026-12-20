@@ -64,7 +64,7 @@ jobs:
         env:
           TAG: ${{ needs.check-version.outputs.tag }}
           MY_REPO: ${{ github.repository }}
-          NEW_SCRIPT_URL: https://cdn.jsdelivr.net/gh/yatharth-agrahari/tt-shorts-ban/usr.js
+          NEW_SCRIPT_URL: https://cdn.jsdelivr.net/gh/yatharth-agrahari/tt-shorts-ban@m/usr.js
         run: |
           mkdir -p out
           BUILD_TOOLS=$(ls -d "$ANDROID_HOME/build-tools/"* | sort -V | tail -n 1)
@@ -79,7 +79,7 @@ jobs:
             python3 - <<'EOF'
           import os, sys
 
-          old_script = b"https://cdn.jsdelivr.net/npm/@foxreis/tizentube/dist/userScript.js"
+          old_script = b"https://cdn.jsdelivr.net/npm/@foxreis/tizentube/dist/userScript.js?v="
           new_script = os.environ["NEW_SCRIPT_URL"].encode("utf-8")
           old_repo = b"reisxd/TizenTubeCobalt"
           new_repo = os.environ["MY_REPO"].encode("utf-8")
